@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexBook - Asset Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">FlexBook</div>
+            <div class="filter-section">
+                <h3>Filter Assets</h3>
+                <button class="filter-btn active" data-category="all">All Resources</button>
+                <button class="filter-btn" data-category="hall">Seminar Halls</button>
+                <button class="filter-btn" data-category="lab">Computer Labs</button>
+                <button class="filter-btn" data-category="room">Conference Rooms</button>
+            </div>
+            <div class="stats-panel">
+                <h4>My Bookings</h4>
+                <div id="my-bookings-count" class="badge">0 Active</div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <h1>Resource & Asset Booking</h1>
+                    <p class="subtitle">Select a resource below to reserve available slots.</p>
+                </div>
+            </header>
+
+            <!-- Error/Success Alerts -->
+            <div id="alert-container" class="alert-container"></div>
+
+            <!-- Resource Grid -->
+            <div class="resource-grid" id="resource-container">
+                <!-- JavaScript will dynamically inject cards here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Interactive Booking Modal -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Book Resource</h2>
+                <button class="close-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-desc" class="modal-desc"></p>
+                
+                <form id="booking-form">
+                    <input type="hidden" id="target-resource-id">
+                    
+                    <div class="form-group">
+                        <label for="booking-user">Your Name/Department</label>
+                        <input type="text" id="booking-user" required placeholder="e.g., Dept of Management">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select a Available Time Slot</label>
+                        <div class="slots-grid" id="slots-picker-grid">
+                            <!-- Slots will be injected dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-sec" id="cancel-booking-btn">Cancel</button>
+                        <button type="submit" class="btn-pri">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
